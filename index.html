@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#191016" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>С Новым 2027 годом, Пушок ✨</title>
+
+  <!-- Telegram Mini App SDK (работает и без него в обычном браузере) -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <!-- Романтичные кириллические шрифты -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-mood="rose">
+  <!-- Тёплое мягкое свечение на фоне -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="glow-orb glow-orb--1"></div>
+    <div class="glow-orb glow-orb--2"></div>
+    <div class="glow-orb glow-orb--3"></div>
+    <div class="grain-overlay"></div>
+  </div>
+
+  <!-- Нежная новогодняя гирлянда из тёплых огоньков по верхнему краю -->
+  <div class="festive-garland" aria-hidden="true">
+    <svg class="garland-svg" viewBox="0 0 420 62" preserveAspectRatio="none" fill="none">
+      <path d="M-8 4 Q55 36 112 16 T234 24 T348 16 Q388 28 428 4" stroke="rgba(245, 205, 161, 0.44)" stroke-width="1.4" />
+      <path d="M-8 9 Q105 44 210 19 T428 11" stroke="rgba(235, 158, 168, 0.24)" stroke-width="1" />
+      <!-- Мягкие ореолы и тёплые огоньки -->
+      <g class="garland-bulbs">
+        <g class="bulb bulb--1">
+          <circle cx="34" cy="21" r="10" fill="#ffe7bc" opacity="0.22" />
+          <circle cx="34" cy="21" r="3.4" fill="#fff1d2" />
+        </g>
+        <g class="bulb bulb--2">
+          <circle cx="84" cy="23" r="9" fill="#f7b7c0" opacity="0.22" />
+          <circle cx="84" cy="23" r="3.1" fill="#ffd2da" />
+        </g>
+        <g class="bulb bulb--3">
+          <circle cx="136" cy="20" r="11" fill="#fff2d6" opacity="0.24" />
+          <circle cx="136" cy="20" r="3.6" fill="#fff6e2" />
+        </g>
+        <g class="bulb bulb--4">
+          <circle cx="186" cy="27" r="9.5" fill="#ffd29b" opacity="0.22" />
+          <circle cx="186" cy="27" r="3.2" fill="#ffe2ba" />
+        </g>
+        <g class="bulb bulb--5">
+          <circle cx="236" cy="23" r="11" fill="#ffe9c4" opacity="0.24" />
+          <circle cx="236" cy="23" r="3.6" fill="#fff5de" />
+        </g>
+        <g class="bulb bulb--6">
+          <circle cx="288" cy="25" r="9" fill="#f4acb7" opacity="0.22" />
+          <circle cx="288" cy="25" r="3.1" fill="#ffd1da" />
+        </g>
+        <g class="bulb bulb--7">
+          <circle cx="340" cy="18" r="10.5" fill="#fff3da" opacity="0.24" />
+          <circle cx="340" cy="18" r="3.5" fill="#fff7e4" />
+        </g>
+        <g class="bulb bulb--8">
+          <circle cx="388" cy="21" r="9.5" fill="#ffd6a5" opacity="0.22" />
+          <circle cx="388" cy="21" r="3.2" fill="#ffe4be" />
+        </g>
+      </g>
+    </svg>
+    <!-- Тонкие покачивающиеся звёздочки-подвески по бокам -->
+    <div class="hanging-charm hanging-charm--left">
+      <span class="charm-thread"></span>
+      <span class="charm-star">✦</span>
+    </div>
+    <div class="hanging-charm hanging-charm--right">
+      <span class="charm-thread"></span>
+      <span class="charm-star">✦</span>
+    </div>
+  </div>
+
+  <!-- Канвас снега, снежинок и мерцающих звёзд -->
+  <canvas id="snow-canvas" class="fx-canvas fx-canvas--bg" aria-hidden="true"></canvas>
+
+  <!-- Канвас салюта и тёплого конфетти -->
+  <canvas id="fireworks-canvas" class="fx-canvas fx-canvas--fg" aria-hidden="true"></canvas>
+
+  <!-- Основное приложение -->
+  <main id="app" class="app-shell">
+    <!-- ========== ЭКРАН 1: ПРИВЕТСТВИЕ / НОВОГОДНЯЯ ОБЛОЖКА ========== -->
+    <section id="screen-intro" class="screen screen--intro is-active" aria-label="Начало истории">
+      <div class="intro-card">
+        <!-- Свисающая новогодняя шапка, лежащая на правом верхнем уголке блока -->
+        <div class="santa-hat santa-hat--intro" aria-hidden="true">
+          <svg viewBox="0 0 156 146" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="hatVelvet1" x1="22" y1="22" x2="128" y2="118" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#dc4a5e" />
+                <stop offset="52%" stop-color="#b1263c" />
+                <stop offset="100%" stop-color="#6e1324" />
+              </linearGradient>
+              <linearGradient id="hatHighlight1" x1="34" y1="26" x2="94" y2="66" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ff9daa" stop-opacity="0.48" />
+                <stop offset="100%" stop-color="#b1263c" stop-opacity="0" />
+              </linearGradient>
+              <linearGradient id="furGrad1" x1="16" y1="54" x2="106" y2="86" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fffdf9" />
+                <stop offset="58%" stop-color="#f7ecdf" />
+                <stop offset="100%" stop-color="#e3d0be" />
+              </linearGradient>
+              <radialGradient id="pomGrad1" cx="38%" cy="34%" r="65%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="65%" stop-color="#f6ebde" />
+                <stop offset="100%" stop-color="#dec8b5" />
+              </radialGradient>
+              <filter id="hatDrop1" x="-15%" y="-15%" width="140%" height="145%">
+                <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#14070c" flood-opacity="0.52" />
+              </filter>
+            </defs>
+            <g filter="url(#hatDrop1)">
+              <!-- Мягкая тень под опушкой прямо на блоке -->
+              <ellipse cx="64" cy="79" rx="44" ry="11" transform="rotate(13 64 79)" fill="#18080e" opacity="0.45" />
+              <!-- Основной бархатный колпак, свисающий вниз по краю -->
+              <path d="M22 62 C30 22 68 8 103 24 C128 36 139 67 131 106 C129 113 122 115 117 110 C112 91 111 72 95 62 C78 52 50 56 22 62 Z" fill="url(#hatVelvet1)" />
+              <!-- Бархатный блик -->
+              <path d="M35 49 C45 27 72 19 96 29 C110 35 119 49 122 68 C113 54 101 46 84 44 C64 41 47 45 35 49 Z" fill="url(#hatHighlight1)" />
+              <!-- Мягкая складка изгиба -->
+              <path d="M98 34 C112 48 117 68 115 88" stroke="#5d0e1e" stroke-width="2.5" stroke-linecap="round" opacity="0.42" />
+              <!-- Пушистая кремовая опушка -->
+              <path d="M16 61 C12 52 22 45 32 49 C39 42 53 43 60 50 C69 46 82 50 87 58 C97 56 108 63 107 73 C106 83 94 87 84 82 C75 88 61 86 53 79 C44 83 31 80 25 73 C16 74 11 67 16 61 Z" fill="url(#furGrad1)" />
+              <!-- Лёгкий золотистый отблеск на меху -->
+              <path d="M24 57 C42 50 72 54 97 66" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.72" />
+              <!-- Покачивающийся пушистый помпон -->
+              <g class="hat-pom">
+                <circle cx="126" cy="116" r="15.5" fill="url(#pomGrad1)" />
+                <circle cx="120" cy="110" r="5" fill="#ffffff" opacity="0.75" />
+                <circle cx="134" cy="121" r="4.5" fill="#f2e4d5" opacity="0.85" />
+                <circle cx="117" cy="121" r="4" fill="#efe0d0" opacity="0.85" />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Тонкие золотые еловые веточки в нижних уголках обложки -->
+        <svg class="spruce-corner spruce-corner--bl" viewBox="0 0 90 90" fill="none" aria-hidden="true">
+          <path d="M10 82 Q34 58 66 44" stroke="rgba(245, 205, 161, 0.36)" stroke-width="1.3" stroke-linecap="round" />
+          <path d="M24 68 L18 52 M24 68 L40 66 M39 58 L34 42 M39 58 L55 58 M53 50 L50 36 M53 50 L68 51" stroke="rgba(245, 205, 161, 0.3)" stroke-width="1.1" stroke-linecap="round" />
+          <circle cx="28" cy="60" r="2.2" fill="#f2a2ad" opacity="0.75" />
+          <circle cx="46" cy="52" r="1.9" fill="#ffe5be" opacity="0.85" />
+        </svg>
+
+        <div class="intro-content">
+          <div class="year-ribbon" aria-label="2026 — 2027">
+            <span class="year-old">2026</span>
+            <span class="year-sparkle">✦</span>
+            <span class="year-new">2027</span>
+          </div>
+
+          <div class="intro-medallion" aria-hidden="true">
+            <div class="medallion-halo"></div>
+            <div class="medallion-ring"></div>
+            <div class="medallion-core">
+              <svg class="medallion-heart" viewBox="0 0 64 64" fill="none">
+                <path d="M32 54C32 54 10 39.4 10 23.2C10 15.8 15.8 10 23 10C27.4 10 30.8 12.2 32 15.6C33.2 12.2 36.6 10 41 10C48.2 10 54 15.8 54 23.2C54 39.4 32 54 32 54Z" stroke="currentColor" stroke-width="2.2" fill="url(#heartFill)" />
+                <defs>
+                  <linearGradient id="heartFill" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FFE6C9" stop-opacity="0.95" />
+                    <stop offset="1" stop-color="#E79BA6" stop-opacity="0.74" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <span class="sparkle-dot sparkle-dot--1">✦</span>
+            <span class="sparkle-dot sparkle-dot--2">❄</span>
+            <span class="sparkle-dot sparkle-dot--3">✧</span>
+          </div>
+
+          <p id="intro-badge" class="pill-badge"></p>
+          <h1 id="intro-title" class="intro-title"></h1>
+          <p id="intro-subtitle" class="intro-subtitle"></p>
+
+          <button id="btn-start" type="button" class="btn-primary btn-primary--hero">
+            <span id="intro-btn-label">Открыть поздравление</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <p id="intro-hint" class="micro-hint"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ЭКРАН 2: ИСТОРИЯ ПО ШАГАМ ========== -->
+    <section id="screen-story" class="screen screen--story" aria-label="История воспоминаний" hidden>
+      <!-- Верхняя панель прогресса -->
+      <header class="story-header">
+        <div id="story-progress" class="story-progress" role="tablist" aria-label="Главы истории"></div>
+        <div class="story-meta">
+          <span id="scene-chapter" class="story-chapter"></span>
+          <span id="scene-counter" class="story-counter"></span>
+        </div>
+      </header>
+
+      <!-- Контент текущей сцены -->
+      <div id="story-stage" class="story-stage">
+        <div id="scene-copy" class="scene-copy">
+          <h2 id="scene-title" class="scene-title"></h2>
+          <p id="scene-text" class="scene-text"></p>
+        </div>
+
+        <!-- Всплывающие полароидные фото и видео -->
+        <div id="polaroid-stage" class="polaroid-stage" aria-live="polite"></div>
+
+        <p class="tap-hint">
+          <span class="tap-hint-dot"></span>
+          Нажми на фото или видео, чтобы открыть ближе
+        </p>
+      </div>
+
+      <!-- Нижняя навигация -->
+      <footer class="story-footer">
+        <button id="btn-prev" type="button" class="btn-ghost" aria-label="Предыдущая сцена">
+          <span aria-hidden="true">←</span>
+          <span>Назад</span>
+        </button>
+
+        <button id="btn-next" type="button" class="btn-primary btn-primary--nav">
+          <span id="btn-next-label">Дальше</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </button>
+      </footer>
+    </section>
+
+    <!-- ========== ЭКРАН 3: ФИНАЛЬНОЕ ПИСЬМО + САЛЮТ ========== -->
+    <section id="screen-finale" class="screen screen--finale" aria-label="Главное письмо" hidden>
+      <!-- Состояние A: Запечатанный новогодний конверт -->
+      <div id="envelope-view" class="envelope-view">
+        <p id="finale-prompt" class="pill-badge"></p>
+        <h2 id="finale-title" class="finale-title"></h2>
+
+        <button id="envelope-trigger" type="button" class="envelope-box" aria-label="Открыть конверт с письмом">
+          <span class="envelope-aura" aria-hidden="true"></span>
+          <span class="envelope-body" aria-hidden="true">
+            <span class="envelope-letter-peek">
+              <span class="peek-line peek-line--1"></span>
+              <span class="peek-line peek-line--2"></span>
+            </span>
+            <span class="envelope-pocket"></span>
+            <span class="envelope-flap"></span>
+            <span class="wax-seal">
+              <span id="wax-seal-letter" class="wax-seal-letter">М</span>
+            </span>
+          </span>
+        </button>
+
+        <p id="finale-hint" class="micro-hint micro-hint--pulse"></p>
+      </div>
+
+      <!-- Состояние B: Открытое новогоднее письмо со свисающей шапкой -->
+      <div id="letter-view" class="letter-view" hidden>
+        <article class="letter-card" aria-label="Новогоднее поздравительное письмо">
+          <!-- Пушистая новогодняя шапка, свисающая с верхнего правого уголка письма -->
+          <div class="santa-hat santa-hat--letter" aria-hidden="true">
+            <svg viewBox="0 0 156 146" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="hatVelvet2" x1="22" y1="22" x2="128" y2="118" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#df4d62" />
+                  <stop offset="52%" stop-color="#b4273e" />
+                  <stop offset="100%" stop-color="#701425" />
+                </linearGradient>
+                <linearGradient id="hatHighlight2" x1="34" y1="26" x2="94" y2="66" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffa7b3" stop-opacity="0.46" />
+                  <stop offset="100%" stop-color="#b4273e" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="furGrad2" x1="16" y1="54" x2="106" y2="86" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="60%" stop-color="#f8eee2" />
+                  <stop offset="100%" stop-color="#e3d0bd" />
+                </linearGradient>
+                <radialGradient id="pomGrad2" cx="38%" cy="34%" r="65%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="65%" stop-color="#f7ecdf" />
+                  <stop offset="100%" stop-color="#dec7b3" />
+                </radialGradient>
+                <filter id="hatDrop2" x="-15%" y="-15%" width="140%" height="145%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="4.5" flood-color="#3c131d" flood-opacity="0.34" />
+                </filter>
+              </defs>
+              <g filter="url(#hatDrop2)">
+                <ellipse cx="64" cy="79" rx="44" ry="10.5" transform="rotate(13 64 79)" fill="#5c2832" opacity="0.22" />
+                <path d="M22 62 C30 22 68 8 103 24 C128 36 139 67 131 106 C129 113 122 115 117 110 C112 91 111 72 95 62 C78 52 50 56 22 62 Z" fill="url(#hatVelvet2)" />
+                <path d="M35 49 C45 27 72 19 96 29 C110 35 119 49 122 68 C113 54 101 46 84 44 C64 41 47 45 35 49 Z" fill="url(#hatHighlight2)" />
+                <path d="M98 34 C112 48 117 68 115 88" stroke="#5d0e1e" stroke-width="2.5" stroke-linecap="round" opacity="0.38" />
+                <path d="M16 61 C12 52 22 45 32 49 C39 42 53 43 60 50 C69 46 82 50 87 58 C97 56 108 63 107 73 C106 83 94 87 84 82 C75 88 61 86 53 79 C44 83 31 80 25 73 C16 74 11 67 16 61 Z" fill="url(#furGrad2)" />
+                <path d="M24 57 C42 50 72 54 97 66" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.8" />
+                <g class="hat-pom">
+                  <circle cx="126" cy="116" r="15.5" fill="url(#pomGrad2)" />
+                  <circle cx="120" cy="110" r="5" fill="#ffffff" opacity="0.82" />
+                  <circle cx="134" cy="121" r="4.5" fill="#f2e4d5" opacity="0.85" />
+                  <circle cx="117" cy="121" r="4" fill="#efe0d0" opacity="0.85" />
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Тонкий новогодний орнамент с еловой веточкой в шапке письма -->
+          <div class="letter-ornament" aria-hidden="true">❄ ✦ 2027 ✦ ❄</div>
+          <p id="letter-date" class="letter-date"></p>
+          <h2 id="letter-greeting" class="letter-greeting"></h2>
+          <div id="letter-body" class="letter-body"></div>
+          <p id="letter-signature" class="letter-signature"></p>
+        </article>
+
+        <div class="finale-actions">
+          <button id="btn-celebrate" type="button" class="btn-primary btn-primary--celebrate">
+            <span id="btn-celebrate-label">Ещё салют ✨</span>
+          </button>
+          <div class="finale-secondary-row">
+            <button id="btn-gallery" type="button" class="btn-ghost btn-ghost--soft">
+              <span id="btn-gallery-label">Все моменты</span>
+            </button>
+            <button id="btn-replay" type="button" class="btn-ghost btn-ghost--soft">
+              <span id="btn-replay-label">Сначала</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="micro-hint finale-sky-hint">Нажми в любом месте фона — там вспыхнет новогодний салют ✨</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== LIGHTBOX (ПРОСМОТР ФОТО И ВИДЕО СО ЗВУКОМ) ========== -->
+  <div id="lightbox" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Просмотр воспоминания" hidden>
+    <div class="lightbox-shell">
+      <div class="lightbox-topbar">
+        <span id="lightbox-counter" class="lightbox-counter"></span>
+        <button id="lightbox-close" type="button" class="icon-btn" aria-label="Закрыть">✕</button>
+      </div>
+
+      <div class="lightbox-polaroid">
+        <div id="lightbox-media-wrap" class="lightbox-media-wrap"></div>
+        <div class="lightbox-caption-bar">
+          <p id="lightbox-caption" class="lightbox-caption"></p>
+          <span id="lightbox-date" class="lightbox-date"></span>
+        </div>
+      </div>
+
+      <p id="lightbox-note" class="lightbox-note"></p>
+
+      <div class="lightbox-nav">
+        <button id="lightbox-prev" type="button" class="icon-btn icon-btn--pill" aria-label="Предыдущий момент">←</button>
+        <button id="lightbox-sound" type="button" class="icon-btn icon-btn--sound" hidden>
+          <span id="lightbox-sound-icon">🔊</span>
+          <span id="lightbox-sound-label">Звук вкл</span>
+        </button>
+        <button id="lightbox-next" type="button" class="icon-btn icon-btn--pill" aria-label="Следующий момент">→</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== ГАЛЕРЕЯ ВСЕХ МОМЕНТОВ ========== -->
+  <div id="gallery-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Все воспоминания" hidden>
+    <div class="gallery-sheet">
+      <div class="gallery-header">
+        <h3 class="gallery-title">Все наши моменты ❄️</h3>
+        <button id="gallery-close" type="button" class="icon-btn" aria-label="Закрыть галерею">✕</button>
+      </div>
+      <div id="gallery-grid" class="gallery-grid"></div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
